@@ -4,9 +4,10 @@
 
 @section('content')
 <div class="container">
-    <h1>Tambah Anggota Baru</h1>
     <a href="{{ route('members.index') }}">← Kembali ke daftar</a>
     <br><br>
+
+    <h1>Tambah Anggota Baru</h1>
 
     @if ($errors->any())
         <div style="color: red; margin-bottom: 15px;">
@@ -23,26 +24,31 @@
         <div>
             <label for="nama">Nama:</label><br>
             <input type="text" id="nama" name="nama" value="{{ old('nama') }}">
+            @error('nama') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <div>
             <label for="nim">NIM:</label><br>
             <input type="text" id="nim" name="nim" value="{{ old('nim') }}">
+            @error('nim') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <div>
             <label for="email">Email:</label><br>
             <input type="email" id="email" name="email" value="{{ old('email') }}">
+            @error('email') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <div>
             <label for="nomor_telepon">Nomor Telepon:</label><br>
             <input type="text" id="nomor_telepon" name="nomor_telepon" value="{{ old('nomor_telepon') }}">
+            @error('nomor_telepon') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <div>
             <label for="alamat">Alamat:</label><br>
             <textarea id="alamat" name="alamat">{{ old('alamat') }}</textarea>
+            @error('alamat') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <div>
@@ -51,10 +57,10 @@
                 <option value="aktif" {{ old('status') == 'aktif' ? 'selected' : '' }}>Aktif</option>
                 <option value="nonaktif" {{ old('status') == 'nonaktif' ? 'selected' : '' }}>Non-Aktif</option>
             </select>
+            @error('status') <div style="color: red;">{{ $message }}</div> @enderror
         </div>
         <br>
         <button type="submit">Simpan</button>
-        <a href="{{ route('members.index') }}">Batal</a>
     </form>
 </div>
 @endsection
