@@ -8,12 +8,9 @@ use Illuminate\Http\Request;
 
 class MemberController extends Controller
 {
-    public function index(Request $request)
+   public function index()
     {
-        // Fitur pencarian nama dan pagination 10 data per halaman
-        $members = Member::when($request->search, function ($query, $search) {
-            $query->where('nama', 'like', "%{$search}%");
-        })->paginate(10);
+        $members = Member::paginate(10);
 
         return view('members.index', compact('members'));
     }
@@ -25,18 +22,12 @@ class MemberController extends Controller
 
     public function store(StoreMemberRequest $request)
     {
-        // Simpan data menggunakan Eloquent
-        Member::create($request->validated());
+        $validated = $request->validated();
+
+        Member::create($validated);
 
         return redirect()->route('members.index')
-            ->with('success', 'Anggota berhasil ditambahkan!');
-    }
-
-    public function show(string $id)
-    {
-        $member = Member::findOrFail($id);
-
-        return view('members.show', compact('member'));
+            ->with('success', "Anggota \"{$validated['nama']}\" berhasil ditambahkan.");
     }
 
     public function edit(string $id)
@@ -50,20 +41,19 @@ class MemberController extends Controller
     {
         $member = Member::findOrFail($id);
 
-        // Validasi dengan pengecualian unique untuk NIM & Email milik anggota ini sendiri
         $validated = $request->validate([
-            'nama'          => 'required|string|max:255',
-            'nim'           => 'required|string|max:20|unique:members,nim,' . $id,
-            'email'         => 'required|email|max:255|unique:members,email,' . $id,
-            'nomor_telepon' => 'required|string|max:20',
-            'alamat'        => 'required|string',
-            'status'        => 'required|in:aktif,nonaktif',
+            'nama' => 'required|string|max:100',
+            'nim' => 'required|string|max:20|unique:members,nim,'.$member->id,
+            'email' => 'required|email|max:100|unique:members,email,'.$member->id,
+            'nomor_telepon' => 'required|string|max:15',
+            'alamat' => 'required|string',
+            'status' => 'required|in:aktif,nonaktif',
         ]);
 
         $member->update($validated);
 
         return redirect()->route('members.index')
-            ->with('success', 'Data anggota berhasil diperbarui!');
+            ->with('success', "Anggota \"{$validated['nama']}\" berhasil diperbarui.");
     }
 
     public function destroy(string $id)
@@ -72,6 +62,13 @@ class MemberController extends Controller
         $member->delete();
 
         return redirect()->route('members.index')
-            ->with('success', 'Anggota berhasil dihapus!');
+            ->with('success', 'Anggota berhasil dihapus.');
+    }
+
+    public function show(string $id)
+    {
+    $member = Member::with(['loans.loanItems.book', 'loans.user'])->findOrFail($id);
+
+    return view('members.show', compact('member'));
     }
 }
