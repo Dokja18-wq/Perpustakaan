@@ -11,10 +11,9 @@ class BookController extends Controller
 {
     public function index()
     {
-        // Mengambil data buku dengan pagination 10 data per halaman
-        $books = Book::paginate(10);
+    $books = Book::with('category')->paginate(10);
 
-        return view('books.index', compact('books'));
+    return view('books.index', compact('books'));
     }
 
     public function create()
@@ -38,10 +37,9 @@ class BookController extends Controller
 
     public function show(string $id)
     {
-        // Mencari detail buku
-        $book = Book::findOrFail($id);
+    $book = Book::with('category')->findOrFail($id);
 
-        return view('books.show', compact('book'));
+    return view('books.show', compact('book'));
     }
 
     public function edit(string $id)
