@@ -1,66 +1,62 @@
-<!-- <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# App Perpustakaan Digital Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen perpustakaan berbasis Laravel 12 yang mencakup manajemen Buku, Kategori, Anggota, Peminjaman, Autentikasi berbasis Session & Role, REST API, serta Dashboard & Laporan yang mengonsumsi API internal.
 
-## About Laravel
+## Prasyarat
+- PHP >= 8.2
+- Composer
+- MySQL / MariaDB
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Instalasi & Setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Clone repository**
+   ```bash
+   git clone <url-repository> app-perpustakaan
+   cd app-perpustakaan
+   ```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Install dependency PHP**
+   ```bash
+   composer install
+   ```
 
-## Learning Laravel
+3. **Setup file environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) di `.env`, dan pastikan variabel berikut sudah terisi:
+   ```env
+   INTERNAL_API_URL=http://127.0.0.1:8011
+   APP_FAKER_LOCALE=id_ID
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+4. **Migrasi & Seeding Database**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+   Seeder akan mengisi data awal:
+   - 3 User (`admin@pens.ac.id`, `petugas1@pens.ac.id`, `petugas2@pens.ac.id` — password: `password`)
+   - 5 Kategori
+   - 20 Buku (data bergaya Indonesia)
+   - 15 Anggota (email `@pens.ac.id`)
+   - 10 Transaksi Peminjaman
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan Aplikasi (Dua Server)
 
-## Laravel Sponsors
+Karena `php artisan serve` memproses satu request per waktu, jalankan **dua instance server** di terminal terpisah agar Dashboard dan Laporan dapat memanggil API internal tanpa deadlock:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Terminal 1 (Server Utama untuk Browser):**
+  ```bash
+  php artisan serve --port=8000
+  ```
+- **Terminal 2 (Server Khusus API Internal):**
+  ```bash
+  php artisan serve --port=8011
+  ```
 
-### Premium Partners
+Buka aplikasi di browser: `http://127.0.0.1:8000`
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT). -->
-
-
-## APP Perpustakaan
-# Konsep MVC (Model-View-Controller)
-1. Model : mengambil, menyimpan, dan mengolah data. misal: validasi input atau query SQL
-2. View : Menampilkan data dari Model ke bentuk HTML, CSS, JSON, atau tampilan UI secara rapi.
-3. Controller : Menerima request dari pengguna (misal: klik tombol atau submit form), menyuruh Model mengambil/mengolah data yang sesuai, lalu mengirimkan data hasil olahan tersebut ke View untuk ditampilkan.
+## Dokumentasi Tambahan
+- [API.md](API.md) — Dokumentasi lengkap 11 endpoint REST API.
+- [DEMO.md](DEMO.md) — Skenario demo aplikasi untuk UAS.
